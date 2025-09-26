@@ -68,9 +68,9 @@ func showWindow(hwnd uintptr, command int) {
 }
 
 var (
-	aria2Cmd         *exec.Cmd
-	isWindowsVisable bool
-	consoleHwnd      uintptr
+	aria2Cmd        *exec.Cmd
+	isWindowVisible bool
+	consoleHwnd     uintptr
 )
 
 const (
@@ -115,7 +115,8 @@ func onReady() {
 	systray.AddSeparator()
 	mQuit := systray.AddMenuItem("Quit", "Quit the whole app")
 
-	isWindowsVisable = true
+	isWindowVisible = false
+	showWindow(consoleHwnd, 0)
 	go startAria2()
 
 	fmt.Println("Starting event loop...")
@@ -124,8 +125,8 @@ func onReady() {
 			select {
 			case <-mToggle.ClickedCh:
 				fmt.Println("Toggle clicked")
-				isWindowsVisable = !isWindowsVisable
-				if isWindowsVisable {
+				isWindowVisible = !isWindowVisible
+				if isWindowVisible {
 					showWindow(consoleHwnd, 5)
 					mToggle.SetTitle("Hide")
 				} else {
@@ -137,8 +138,8 @@ func onReady() {
 				fmt.Println("Restarting...")
 				stopAria2()
 				startAria2()
-				if !isWindowsVisable {
-					isWindowsVisable = true
+				if !isWindowVisible {
+					isWindowVisible = true
 					showWindow(consoleHwnd, 5)
 					mToggle.SetTitle("Hide")
 				}
